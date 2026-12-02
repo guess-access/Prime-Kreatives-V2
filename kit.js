@@ -5,9 +5,9 @@
 var S={
 main:{n:'Prime Kreatives',s:'',h:'/',t:'Where vision meets execution',m:'info@primekreatives.com',
  nav:[['Services','/services'],['Work','/portfolio/'],['Process','/process'],['Templates','/digital/'],['Book a call','/discovery-call','cta']]},
-portfolio:{n:'Prime Kreatives',s:'Portfolio, Peter Lee',h:'/portfolio/',t:'Proof, not promises.',m:'info@primekreatives.com',
+portfolio:{n:'Prime Kreatives',s:'Portfolio, Peter Lee',h:'/portfolio/',t:'Selected work.',m:'info@primekreatives.com',
  nav:[['Reporting','/portfolio/#reporting'],['Brand','/portfolio/#brand'],['Services','/services'],['Main site','/'],['Book a call','/discovery-call','cta']]},
-digital:{n:'Prime Kreatives',s:'Digital',h:'/digital/',t:'Ready-made. Automated. Always in reach.',m:'clientsupport@primekreatives.com',
+digital:{n:'Prime Kreatives',s:'Digital',h:'/digital/',t:'Templates I use on live client accounts.',m:'clientsupport@primekreatives.com',
  nav:[['Packs','/digital/#packs'],['How it works','/digital/#how'],['Services','/services'],['Main site','/'],['Book a call','/discovery-call','cta']]},
 };
 
@@ -71,7 +71,7 @@ if(f){
   var year=new Date().getFullYear();
   f.innerHTML='<div class="wrap foot-grid">'
     +'<div class="foot-brand">'+footerLogo()
-      +'<p class="foot-bio">Where vision meets execution &mdash; client success and executive operations with a creative eye: reporting, SOPs and brand work that make your business look sharp.</p>'
+      +'<p class="foot-bio">Client success and executive operations with a creative eye: reporting, SOPs and brand work for growing firms.</p>'
       +'<div class="foot-social">'
         +SOCIAL.map(function(s){
           return '<a href="'+s[1]+'" target="_blank" rel="noopener" aria-label="'+s[0]+'">'+s[2]+'</a>';
@@ -164,7 +164,7 @@ if(f){
      </div> */
 Array.prototype.forEach.call(document.querySelectorAll('form[data-send]'),function(form){
   var EMAIL=form.getAttribute('data-send');
-  var subject=form.getAttribute('data-subject')||'Website enquiry';
+  var subject=form.getAttribute('data-subject')||'Website inquiry';
   var btn=form.querySelector('[type=submit]');
   var btnHTML=btn?btn.innerHTML:'';
   var box=form.closest('[data-form-box]')||form.parentNode;
