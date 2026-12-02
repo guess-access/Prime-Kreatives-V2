@@ -12,7 +12,7 @@ digital:{n:'Prime Kreatives',s:'Digital',h:'/digital/',t:'Templates I use on liv
 };
 
 function headerLogo(){return '<img src="/assets/logo-header.png" alt="Prime Kreatives" width="161" height="40">';}
-function footerLogo(){return '<img src="/assets/logo-footer.png" alt="Prime Kreatives" width="240" height="58">';}
+function footerLogo(){return '<img src="/assets/logo-footer-reverse.png" alt="Prime Kreatives" width="240" height="74">';}
 
 var c=S[document.body.dataset.site||'main'];
 
