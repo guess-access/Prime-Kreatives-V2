@@ -75,7 +75,7 @@ main [id]{scroll-margin-top:96px}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold);background:#fff;box-shadow:none;transform:translateY(-2px)}
 .btn.on-dark{color:var(--indigo);box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
 .btn.ghost.on-dark{background:transparent;color:var(--paper);border-color:rgba(244,241,234,.4);box-shadow:none}
-.btn.ghost.on-dark:hover{border-color:var(--sand);color:var(--sand);background:rgba(244,241,234,.05)}
+.btn.ghost.on-dark:hover{border-color:var(--sand);color:var(--sand);background:var(--indigo)}
 .btn[disabled]{opacity:.6;cursor:progress;transform:none;box-shadow:none}
 .cta-row,.hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:1.75rem}
 
@@ -101,6 +101,25 @@ main [id]{scroll-margin-top:96px}
 .hero-visual ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .hero-visual li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:rgba(244,241,234,.85);line-height:1.5}
 .hero-visual li::before{content:"\2726";color:var(--gold);flex-shrink:0;font-size:13px;margin-top:2px}
+
+/* ---------- PK monogram: pattern and icon (official submark, tinted with a mask) ---------- */
+.hero-visual::before,.band::before,.cta-band::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:var(--sand);opacity:.07;
+  -webkit-mask:url(assets/pk-pattern.png) 0 0/120px 120px repeat;mask:url(assets/pk-pattern.png) 0 0/120px 120px repeat}
+.hero-visual::before,.band::before{z-index:-1}
+.band{position:relative;isolation:isolate}
+.cta-band>*{z-index:1}
+/* Email buttons: an address reads badly in spaced mono capitals, and the pattern must not show through */
+.btn[href^="mailto:"]{text-transform:none;font-family:var(--font-body);font-size:15px;font-weight:600;letter-spacing:.01em}
+.btn.ghost.on-dark{background:var(--navy);border-color:rgba(244,241,234,.6)}
+/* Keep the middle of the CTA panel, where the text sits, clear of pattern */
+.cta-band::after{-webkit-mask:url(assets/pk-pattern.png) 0 0/120px 120px repeat,radial-gradient(ellipse 46% 60% at 50% 50%,transparent 55%,#000 100%);
+  -webkit-mask-composite:source-in;
+  mask:url(assets/pk-pattern.png) 0 0/120px 120px repeat intersect,radial-gradient(ellipse 46% 60% at 50% 50%,transparent 55%,#000 100%)}
+.cta-band p{color:rgba(244,241,234,.9)}
+.card .icon,.value-list .icon{font-size:0}
+.card .icon::before,.value-list .icon::before{content:"";width:48%;height:54%;background:var(--gold);
+  -webkit-mask:url(assets/pk-monogram.png) center/contain no-repeat;mask:url(assets/pk-monogram.png) center/contain no-repeat}
 
 .page-head{padding:clamp(38px,5vw,60px) 0 clamp(28px,3.6vw,44px);border-bottom:1px solid rgba(15,41,76,.08);
   background:radial-gradient(520px 320px at 90% 0%,rgba(221,181,104,.24),transparent 65%),var(--paper)}
